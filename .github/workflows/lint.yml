@@ -1,0 +1,48 @@
+name: Lint
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint-backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version-file: .python-version
+      - uses: astral-sh/setup-uv@v10.4.0
+        with:
+          version: "latest-known"
+      - run: uv sync
+        working-directory: backend
+      - name: Ruff, mypy and ty
+        run: uv run bash scripts/lint.sh
+        working-directory: backend
+
+  lint-frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2.2.0
+        with:
+          bun-version: 1.3.12
+      - run: bun ci
+      - name: Biome check
+        run: bunx biome ci ./
+        working-directory: frontend
+      - name: Type-check and build
+        run: bun run build
+        working-directory: frontend
