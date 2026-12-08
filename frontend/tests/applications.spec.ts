@@ -31,7 +31,7 @@ test("Applications page is reachable from the sidebar", async ({ page }) => {
   await page.getByRole("link", { name: "Applications" }).click()
   await expect(page).toHaveURL(/\/applications/)
   await expect(
-    page.getByRole("heading", { name: "Applications" }),
+    page.getByRole("heading", { name: "Applications", exact: true }),
   ).toBeVisible()
   await expect(
     page.getByRole("button", { name: "Add Application" }),
