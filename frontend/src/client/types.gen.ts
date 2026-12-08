@@ -5,6 +5,31 @@ export type ClientOptions = {
 };
 
 /**
+ * ApplicationStats
+ *
+ * Number of applications per status for the dashboard.
+ */
+export type ApplicationStats = {
+    /**
+     * Total
+     */
+    total: number;
+    /**
+     * By Status
+     */
+    by_status: {
+        [key in ApplicationStatus]?: number;
+    };
+};
+
+/**
+ * ApplicationStatus
+ *
+ * Where a job application currently stands in the hiring pipeline.
+ */
+export type ApplicationStatus = 'wishlist' | 'applied' | 'interview' | 'offer' | 'rejected' | 'withdrawn';
+
+/**
  * Body_login-login_access_token
  */
 export type Body_login_login_access_token = {
@@ -45,31 +70,73 @@ export type HTTPValidationError = {
 };
 
 /**
- * ItemCreate
+ * JobApplicationCreate
  */
-export type ItemCreate = {
+export type JobApplicationCreate = {
     /**
-     * Title
+     * Company
      */
-    title: string;
+    company: string;
     /**
-     * Description
+     * Position
      */
-    description?: string | null;
+    position: string;
+    status?: ApplicationStatus;
+    /**
+     * Location
+     */
+    location?: string | null;
+    /**
+     * Job Url
+     */
+    job_url?: string | null;
+    /**
+     * Salary Range
+     */
+    salary_range?: string | null;
+    /**
+     * Applied On
+     */
+    applied_on?: string | null;
+    /**
+     * Notes
+     */
+    notes?: string | null;
 };
 
 /**
- * ItemPublic
+ * JobApplicationPublic
  */
-export type ItemPublic = {
+export type JobApplicationPublic = {
     /**
-     * Title
+     * Company
      */
-    title: string;
+    company: string;
     /**
-     * Description
+     * Position
      */
-    description?: string | null;
+    position: string;
+    status?: ApplicationStatus;
+    /**
+     * Location
+     */
+    location?: string | null;
+    /**
+     * Job Url
+     */
+    job_url?: string | null;
+    /**
+     * Salary Range
+     */
+    salary_range?: string | null;
+    /**
+     * Applied On
+     */
+    applied_on?: string | null;
+    /**
+     * Notes
+     */
+    notes?: string | null;
     /**
      * Id
      */
@@ -82,30 +149,55 @@ export type ItemPublic = {
      * Created At
      */
     created_at?: string | null;
+    /**
+     * Updated At
+     */
+    updated_at?: string | null;
 };
 
 /**
- * ItemUpdate
+ * JobApplicationUpdate
  */
-export type ItemUpdate = {
+export type JobApplicationUpdate = {
     /**
-     * Title
+     * Company
      */
-    title?: string | null;
+    company?: string | null;
     /**
-     * Description
+     * Position
      */
-    description?: string | null;
+    position?: string | null;
+    status?: ApplicationStatus | null;
+    /**
+     * Location
+     */
+    location?: string | null;
+    /**
+     * Job Url
+     */
+    job_url?: string | null;
+    /**
+     * Salary Range
+     */
+    salary_range?: string | null;
+    /**
+     * Applied On
+     */
+    applied_on?: string | null;
+    /**
+     * Notes
+     */
+    notes?: string | null;
 };
 
 /**
- * ItemsPublic
+ * JobApplicationsPublic
  */
-export type ItemsPublic = {
+export type JobApplicationsPublic = {
     /**
      * Data
      */
-    data: Array<ItemPublic>;
+    data: Array<JobApplicationPublic>;
     /**
      * Count
      */
@@ -772,7 +864,7 @@ export type utilsHealthCheckResponses = {
 
 export type utilsHealthCheckResponse = utilsHealthCheckResponses[keyof utilsHealthCheckResponses];
 
-export type itemsReadItemsData = {
+export type applicationsReadApplicationsData = {
     body?: never;
     path?: never;
     query?: {
@@ -784,54 +876,88 @@ export type itemsReadItemsData = {
          * Limit
          */
         limit?: number;
+        /**
+         * Status
+         */
+        status?: ApplicationStatus | null;
+        /**
+         * Search
+         *
+         * Match company or position
+         */
+        search?: string | null;
+        /**
+         * Sort
+         */
+        sort?: 'created_at' | 'updated_at' | 'applied_on' | 'company';
+        /**
+         * Order
+         */
+        order?: 'asc' | 'desc';
     };
-    url: '/api/v1/items/';
+    url: '/api/v1/applications/';
 };
 
-export type itemsReadItemsErrors = {
+export type applicationsReadApplicationsErrors = {
     /**
      * Validation Error
      */
     422: HTTPValidationError;
 };
 
-export type itemsReadItemsError = itemsReadItemsErrors[keyof itemsReadItemsErrors];
+export type applicationsReadApplicationsError = applicationsReadApplicationsErrors[keyof applicationsReadApplicationsErrors];
 
-export type itemsReadItemsResponses = {
+export type applicationsReadApplicationsResponses = {
     /**
      * Successful Response
      */
-    200: ItemsPublic;
+    200: JobApplicationsPublic;
 };
 
-export type itemsReadItemsResponse = itemsReadItemsResponses[keyof itemsReadItemsResponses];
+export type applicationsReadApplicationsResponse = applicationsReadApplicationsResponses[keyof applicationsReadApplicationsResponses];
 
-export type itemsCreateItemData = {
-    body: ItemCreate;
+export type applicationsCreateApplicationData = {
+    body: JobApplicationCreate;
     path?: never;
     query?: never;
-    url: '/api/v1/items/';
+    url: '/api/v1/applications/';
 };
 
-export type itemsCreateItemErrors = {
+export type applicationsCreateApplicationErrors = {
     /**
      * Validation Error
      */
     422: HTTPValidationError;
 };
 
-export type itemsCreateItemError = itemsCreateItemErrors[keyof itemsCreateItemErrors];
+export type applicationsCreateApplicationError = applicationsCreateApplicationErrors[keyof applicationsCreateApplicationErrors];
 
-export type itemsCreateItemResponses = {
+export type applicationsCreateApplicationResponses = {
     /**
      * Successful Response
      */
-    200: ItemPublic;
+    201: JobApplicationPublic;
 };
 
-export type itemsCreateItemResponse = itemsCreateItemResponses[keyof itemsCreateItemResponses];
+export type applicationsCreateApplicationResponse = applicationsCreateApplicationResponses[keyof applicationsCreateApplicationResponses];
 
-export type itemsDeleteItemData = {
+export type applicationsReadApplicationStatsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/applications/stats';
+};
+
+export type applicationsReadApplicationStatsResponses = {
+    /**
+     * Successful Response
+     */
+    200: ApplicationStats;
+};
+
+export type applicationsReadApplicationStatsResponse = applicationsReadApplicationStatsResponses[keyof applicationsReadApplicationStatsResponses];
+
+export type applicationsDeleteApplicationData = {
     body?: never;
     path: {
         /**
@@ -840,28 +966,28 @@ export type itemsDeleteItemData = {
         id: string;
     };
     query?: never;
-    url: '/api/v1/items/{id}';
+    url: '/api/v1/applications/{id}';
 };
 
-export type itemsDeleteItemErrors = {
+export type applicationsDeleteApplicationErrors = {
     /**
      * Validation Error
      */
     422: HTTPValidationError;
 };
 
-export type itemsDeleteItemError = itemsDeleteItemErrors[keyof itemsDeleteItemErrors];
+export type applicationsDeleteApplicationError = applicationsDeleteApplicationErrors[keyof applicationsDeleteApplicationErrors];
 
-export type itemsDeleteItemResponses = {
+export type applicationsDeleteApplicationResponses = {
     /**
      * Successful Response
      */
     200: Message;
 };
 
-export type itemsDeleteItemResponse = itemsDeleteItemResponses[keyof itemsDeleteItemResponses];
+export type applicationsDeleteApplicationResponse = applicationsDeleteApplicationResponses[keyof applicationsDeleteApplicationResponses];
 
-export type itemsReadItemData = {
+export type applicationsReadApplicationData = {
     body?: never;
     path: {
         /**
@@ -870,29 +996,29 @@ export type itemsReadItemData = {
         id: string;
     };
     query?: never;
-    url: '/api/v1/items/{id}';
+    url: '/api/v1/applications/{id}';
 };
 
-export type itemsReadItemErrors = {
+export type applicationsReadApplicationErrors = {
     /**
      * Validation Error
      */
     422: HTTPValidationError;
 };
 
-export type itemsReadItemError = itemsReadItemErrors[keyof itemsReadItemErrors];
+export type applicationsReadApplicationError = applicationsReadApplicationErrors[keyof applicationsReadApplicationErrors];
 
-export type itemsReadItemResponses = {
+export type applicationsReadApplicationResponses = {
     /**
      * Successful Response
      */
-    200: ItemPublic;
+    200: JobApplicationPublic;
 };
 
-export type itemsReadItemResponse = itemsReadItemResponses[keyof itemsReadItemResponses];
+export type applicationsReadApplicationResponse = applicationsReadApplicationResponses[keyof applicationsReadApplicationResponses];
 
-export type itemsUpdateItemData = {
-    body: ItemUpdate;
+export type applicationsUpdateApplicationData = {
+    body: JobApplicationUpdate;
     path: {
         /**
          * Id
@@ -900,26 +1026,26 @@ export type itemsUpdateItemData = {
         id: string;
     };
     query?: never;
-    url: '/api/v1/items/{id}';
+    url: '/api/v1/applications/{id}';
 };
 
-export type itemsUpdateItemErrors = {
+export type applicationsUpdateApplicationErrors = {
     /**
      * Validation Error
      */
     422: HTTPValidationError;
 };
 
-export type itemsUpdateItemError = itemsUpdateItemErrors[keyof itemsUpdateItemErrors];
+export type applicationsUpdateApplicationError = applicationsUpdateApplicationErrors[keyof applicationsUpdateApplicationErrors];
 
-export type itemsUpdateItemResponses = {
+export type applicationsUpdateApplicationResponses = {
     /**
      * Successful Response
      */
-    200: ItemPublic;
+    200: JobApplicationPublic;
 };
 
-export type itemsUpdateItemResponse = itemsUpdateItemResponses[keyof itemsUpdateItemResponses];
+export type applicationsUpdateApplicationResponse = applicationsUpdateApplicationResponses[keyof applicationsUpdateApplicationResponses];
 
 export type privateCreateUserData = {
     body: PrivateUserCreate;

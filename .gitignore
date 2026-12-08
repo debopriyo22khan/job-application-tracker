@@ -6,3 +6,8 @@ backend/app/frontend/
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+# Machine-specific secrets (never commit)
+.env.local
+setup-log.txt
+_tools/
