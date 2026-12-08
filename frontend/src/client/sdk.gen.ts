@@ -2,7 +2,7 @@
 
 import { type Client, type Options as Options2, type TDataShape, urlSearchParamsBodySerializer } from './client';
 import { client } from './client.gen';
-import type { itemsCreateItemData, itemsCreateItemErrors, itemsCreateItemResponses, itemsDeleteItemData, itemsDeleteItemErrors, itemsDeleteItemResponses, itemsReadItemData, itemsReadItemErrors, itemsReadItemResponses, itemsReadItemsData, itemsReadItemsErrors, itemsReadItemsResponses, itemsUpdateItemData, itemsUpdateItemErrors, itemsUpdateItemResponses, loginLoginAccessTokenData, loginLoginAccessTokenErrors, loginLoginAccessTokenResponses, loginRecoverPasswordData, loginRecoverPasswordErrors, loginRecoverPasswordHtmlContentData, loginRecoverPasswordHtmlContentErrors, loginRecoverPasswordHtmlContentResponses, loginRecoverPasswordResponses, loginResetPasswordData, loginResetPasswordErrors, loginResetPasswordResponses, loginTestTokenData, loginTestTokenResponses, privateCreateUserData, privateCreateUserErrors, privateCreateUserResponses, usersCreateUserData, usersCreateUserErrors, usersCreateUserResponses, usersDeleteUserData, usersDeleteUserErrors, usersDeleteUserMeData, usersDeleteUserMeResponses, usersDeleteUserResponses, usersReadUserByIdData, usersReadUserByIdErrors, usersReadUserByIdResponses, usersReadUserMeData, usersReadUserMeResponses, usersReadUsersData, usersReadUsersErrors, usersReadUsersResponses, usersRegisterUserData, usersRegisterUserErrors, usersRegisterUserResponses, usersUpdatePasswordMeData, usersUpdatePasswordMeErrors, usersUpdatePasswordMeResponses, usersUpdateUserData, usersUpdateUserErrors, usersUpdateUserMeData, usersUpdateUserMeErrors, usersUpdateUserMeResponses, usersUpdateUserResponses, utilsHealthCheckData, utilsHealthCheckResponses, utilsTestEmailData, utilsTestEmailErrors, utilsTestEmailResponses } from './types.gen';
+import type { applicationsCreateApplicationData, applicationsCreateApplicationErrors, applicationsCreateApplicationResponses, applicationsDeleteApplicationData, applicationsDeleteApplicationErrors, applicationsDeleteApplicationResponses, applicationsReadApplicationData, applicationsReadApplicationErrors, applicationsReadApplicationResponses, applicationsReadApplicationsData, applicationsReadApplicationsErrors, applicationsReadApplicationsResponses, applicationsReadApplicationStatsData, applicationsReadApplicationStatsResponses, applicationsUpdateApplicationData, applicationsUpdateApplicationErrors, applicationsUpdateApplicationResponses, loginLoginAccessTokenData, loginLoginAccessTokenErrors, loginLoginAccessTokenResponses, loginRecoverPasswordData, loginRecoverPasswordErrors, loginRecoverPasswordHtmlContentData, loginRecoverPasswordHtmlContentErrors, loginRecoverPasswordHtmlContentResponses, loginRecoverPasswordResponses, loginResetPasswordData, loginResetPasswordErrors, loginResetPasswordResponses, loginTestTokenData, loginTestTokenResponses, privateCreateUserData, privateCreateUserErrors, privateCreateUserResponses, usersCreateUserData, usersCreateUserErrors, usersCreateUserResponses, usersDeleteUserData, usersDeleteUserErrors, usersDeleteUserMeData, usersDeleteUserMeResponses, usersDeleteUserResponses, usersReadUserByIdData, usersReadUserByIdErrors, usersReadUserByIdResponses, usersReadUserMeData, usersReadUserMeResponses, usersReadUsersData, usersReadUsersErrors, usersReadUsersResponses, usersRegisterUserData, usersRegisterUserErrors, usersRegisterUserResponses, usersUpdatePasswordMeData, usersUpdatePasswordMeErrors, usersUpdatePasswordMeResponses, usersUpdateUserData, usersUpdateUserErrors, usersUpdateUserMeData, usersUpdateUserMeErrors, usersUpdateUserMeResponses, usersUpdateUserResponses, utilsHealthCheckData, utilsHealthCheckResponses, utilsTestEmailData, utilsTestEmailErrors, utilsTestEmailResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -284,31 +284,32 @@ export class UtilsService {
     }
 }
 
-export class ItemsService {
+export class ApplicationsService {
     /**
-     * Read Items
+     * Read Applications
      *
-     * Retrieve items.
+     * List the current user's applications, with optional status filter,
+     * search, sorting and pagination.
      */
-    public static readItems<ThrowOnError extends boolean = true>(options?: Options<itemsReadItemsData, ThrowOnError>) {
-        return (options?.client ?? client).get<itemsReadItemsResponses, itemsReadItemsErrors, ThrowOnError>({
+    public static readApplications<ThrowOnError extends boolean = true>(options?: Options<applicationsReadApplicationsData, ThrowOnError>) {
+        return (options?.client ?? client).get<applicationsReadApplicationsResponses, applicationsReadApplicationsErrors, ThrowOnError>({
             responseType: 'json',
             security: [{ scheme: 'bearer', type: 'http' }],
-            url: '/api/v1/items/',
+            url: '/api/v1/applications/',
             ...options
         });
     }
     
     /**
-     * Create Item
+     * Create Application
      *
-     * Create new item.
+     * Create a new application.
      */
-    public static createItem<ThrowOnError extends boolean = true>(options: Options<itemsCreateItemData, ThrowOnError>) {
-        return (options.client ?? client).post<itemsCreateItemResponses, itemsCreateItemErrors, ThrowOnError>({
+    public static createApplication<ThrowOnError extends boolean = true>(options: Options<applicationsCreateApplicationData, ThrowOnError>) {
+        return (options.client ?? client).post<applicationsCreateApplicationResponses, applicationsCreateApplicationErrors, ThrowOnError>({
             responseType: 'json',
             security: [{ scheme: 'bearer', type: 'http' }],
-            url: '/api/v1/items/',
+            url: '/api/v1/applications/',
             ...options,
             headers: {
                 'Content-Type': 'application/json',
@@ -318,43 +319,57 @@ export class ItemsService {
     }
     
     /**
-     * Delete Item
+     * Read Application Stats
      *
-     * Delete an item.
+     * Number of the current user's applications in each status.
      */
-    public static deleteItem<ThrowOnError extends boolean = true>(options: Options<itemsDeleteItemData, ThrowOnError>) {
-        return (options.client ?? client).delete<itemsDeleteItemResponses, itemsDeleteItemErrors, ThrowOnError>({
+    public static readApplicationStats<ThrowOnError extends boolean = true>(options?: Options<applicationsReadApplicationStatsData, ThrowOnError>) {
+        return (options?.client ?? client).get<applicationsReadApplicationStatsResponses, unknown, ThrowOnError>({
             responseType: 'json',
             security: [{ scheme: 'bearer', type: 'http' }],
-            url: '/api/v1/items/{id}',
+            url: '/api/v1/applications/stats',
             ...options
         });
     }
     
     /**
-     * Read Item
+     * Delete Application
      *
-     * Get item by ID.
+     * Delete an application.
      */
-    public static readItem<ThrowOnError extends boolean = true>(options: Options<itemsReadItemData, ThrowOnError>) {
-        return (options.client ?? client).get<itemsReadItemResponses, itemsReadItemErrors, ThrowOnError>({
+    public static deleteApplication<ThrowOnError extends boolean = true>(options: Options<applicationsDeleteApplicationData, ThrowOnError>) {
+        return (options.client ?? client).delete<applicationsDeleteApplicationResponses, applicationsDeleteApplicationErrors, ThrowOnError>({
             responseType: 'json',
             security: [{ scheme: 'bearer', type: 'http' }],
-            url: '/api/v1/items/{id}',
+            url: '/api/v1/applications/{id}',
             ...options
         });
     }
     
     /**
-     * Update Item
+     * Read Application
      *
-     * Update an item.
+     * Get one application by ID.
      */
-    public static updateItem<ThrowOnError extends boolean = true>(options: Options<itemsUpdateItemData, ThrowOnError>) {
-        return (options.client ?? client).put<itemsUpdateItemResponses, itemsUpdateItemErrors, ThrowOnError>({
+    public static readApplication<ThrowOnError extends boolean = true>(options: Options<applicationsReadApplicationData, ThrowOnError>) {
+        return (options.client ?? client).get<applicationsReadApplicationResponses, applicationsReadApplicationErrors, ThrowOnError>({
             responseType: 'json',
             security: [{ scheme: 'bearer', type: 'http' }],
-            url: '/api/v1/items/{id}',
+            url: '/api/v1/applications/{id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Update Application
+     *
+     * Update an application. Only the fields sent are changed.
+     */
+    public static updateApplication<ThrowOnError extends boolean = true>(options: Options<applicationsUpdateApplicationData, ThrowOnError>) {
+        return (options.client ?? client).patch<applicationsUpdateApplicationResponses, applicationsUpdateApplicationErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/applications/{id}',
             ...options,
             headers: {
                 'Content-Type': 'application/json',
